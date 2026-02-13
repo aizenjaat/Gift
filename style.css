@@ -1,0 +1,102 @@
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f3e8ff, #e9d5ff);
+    overflow: hidden;
+}
+
+/* Reply Button */
+.reply-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    background: #9333ea;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.5s ease;
+    
+    opacity: 0;
+    pointer-events: none;
+}
+
+.reply-btn.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+.reply-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 20px;
+    background: #9333ea;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.reply-btn:hover {
+    background: #7e22ce;
+    transform: scale(1.05);
+}
+.container {
+    position: relative;
+}
+
+/* Sticker */
+img.sticker {
+    position: absolute;
+    top: -15px;
+    right: -10px;
+
+    width: 45px;
+    height: 45px;
+
+    object-fit: cover;
+
+    border-radius: 12px; /* Perfect soft rounded look */
+
+    animation: bounce 3s infinite;
+}
+
+/* Bounce animation */
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+.reply-buttons {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    display: none; /* Hidden at first */
+    z-index: 9999;
+}
+
+.reply-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #9333ea, #c084fc);
+    color: white !important;
+    text-decoration: none !important;
+    padding: 12px 18px;
+    font-size: 14px;
+    border-radius: 30px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: 0.3s ease;
+}
+
+.reply-btn:hover {
+    transform: scale(1.08);
+}
+.sticker {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 120px;   /* Change this */
+    height: 120px;  /* Same as width for square */
+    border-radius: 20px;  /* NOT 50% if you don't want circle */
+    object-fit: cover;
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Letter for Gilehri</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f3e8ff, #e9d5ff);
+    overflow: hidden;
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp 8s linear infinite;
+    opacity: 0.7;
+}
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 0.7; }
+    100% { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Envelope */
+.envelope-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.envelope {
+    width: 300px;
+    height: 200px;
+    background: #a855f7;
+    position: relative;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    perspective: 1000px;
+}
+.flap {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 100px solid #9333ea;
+    top: 0;
+    left: 0;
+    transform-origin: top center;
+    transition: transform 0.8s ease;
+}
+.envelope.open .flap {
+    transform: rotateX(-180deg);
+}
+
+/* Card */
+.container {
+    display: none;
+    position: relative; /* IMPORTANT */
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.4);
+    border-radius: 25px;
+    padding: 30px;
+    width: 90%;
+    max-width: 600px;
+    margin: 50px auto;
+    box-shadow: 0 15px 40px rgba(155, 100, 255, 0.25);
+    border: 1px solid rgba(255,255,255,0.4);
+    animation: fadeIn 2s forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.title {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #7e22ce;
+}
+
+.note-box {
+    margin-top: 20px;
+    line-height: 1.7;
+    font-size: 15px;
+    color: #333;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 20px;
+    font-weight: 600;
+    color: #7e22ce;
+}
+
+/* STICKER IMAGE */
+.sticker {
+    position: absolute;
+    top: -20px;
+    right: -15px;
+    width: 60px;   /* CHANGE THIS TO CONTROL SIZE */
+    height: 60px;
+    object-fit: cover;
+    border-radius: 12px;
+    animation: bounce 3s infinite;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0);}
+    50% { transform: translateY(-10px);}
+}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f2e8b0a5c.mp3?filename=romantic-background-112191.mp3" type="audio/mp3">
+</audio>
+
+<div class="heart" style="left:10%;">💖</div>
+<div class="heart" style="left:30%; animation-delay:2s;">💗</div>
+<div class="heart" style="left:50%; animation-delay:4s;">😶‍🌫️</div>
+<div class="heart" style="left:70%; animation-delay:1s;">💘</div>
+<div class="heart" style="left:85%; animation-delay:3s;">💓</div>
+
+<div class="envelope-wrapper" id="envelopeWrapper">
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+    </div>
+</div>
+
+<div class="container" id="card">
+    <img class="sticker" src="handsimage.jpg">
+    <div class="title">Letter for My Gilehri</div>
+    <div class="note-box" id="typedText"></div>
+    <div class="signature">Apka Buggu</div>
+</div>
+
+<script>
+const text = `Suno Prachu 🤝🏻
+I love you👉🏻👈🏻💘😶‍🌫️bhot bhot zada sabseeeee zada.
+I know ham bhot dino se acche se baat ni kr pare uske liye sholy aap bura man manna, mai hamesha aapke sath hu🤝🏻. My soulmate Prachu you're my everything (⁠^⁠^⁠)💘🫂
+Aap aur mai hameshaaaaa sath rahinge😶‍🌫️🤝🏻hamehsaaaaa.Aur ham dono ek doosre se shadi bhi kringe Promise 🤝🏻.Ye valentine's week to alag baat hai mera pyaar aapke liye hamehsa hamshsa rhega
+Aapki ankhon ki photos dekh k doob jata hu unmein 😶‍🌫️. Rooz ghanto tak yhi aapki yaad mein dooba rehta hu. Aapse milne ka bhit man hai 🤝🏻🫂. Baatein to itni saari kehni hai aapse ki webpage kam padjaega (⁠つ⁠≧⁠▽⁠≦⁠)⁠つ
+Aap apna dhyan rkhna, meri wife ka dhyan rkhna. Ham milinge`;
+
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typedText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 30);
+    }
+}
+
+document.getElementById("envelope").addEventListener("click", function() {
+    this.classList.add("open");
+    document.getElementById("bgMusic").play();
+    setTimeout(() => {
+        document.getElementById("envelopeWrapper").style.display = "none";
+        document.getElementById("card").style.display = "block";
+        typeWriter();
+    }, 1000);
+});
+</script>
+<a href="https://instagram.com/aizen_jaat" target="_blank" class="reply-btn" id="replyBtn">
+    Reply 👉🏻👈🏻 💌
+</a>
+<script>
+    // Adjust this time based on your animation length
+    const animationDuration = 6000; // 6 seconds
+    
+    setTimeout(() => {
+        document.getElementById("replyBtn").classList.add("show");
+    }, animationDuration);
+</script>
+</body>
+</html>
